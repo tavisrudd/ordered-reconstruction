@@ -1,5 +1,5 @@
 {
-  "content_sha256": "a01c07f9655e277ca448f219c3c4bf3e84447f1ee0a095224ff01e14cf1775c8",
+  "content_sha256": "3fc49f179f2458ae38b093b58ee25f1afb7e4df4de7134f7780c4dd12d981ef9",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "71ee342e5cec86201f68b025c090749ee8a41b6ddf2150f25ef27e90837ef504",
+      "sha256": "f8ab06804407a99d00fcb1ac8b6448de00acf47f9cd3afc95b967a7daf96f472",
       "source_blob": null
     },
     {
@@ -117,6 +117,15 @@
       "role": "manuscript-source",
       "sha256": "d49537f935cd8b39334b64b78c95e2573ce1a9753781d490f4b4b7a8b72dd1da",
       "source_blob": "faff0a2906b5a2c151ddb0400963f4d3f686937f"
+    },
+    {
+      "bytes": 22497,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "1968b591967abc9e198f9e8f7f4733db21661c84954270e6c794baf3f0beb528",
+      "source_blob": "02d46c5534649855eae66292a1585a280b13724b"
     },
     {
       "bytes": 1231,
