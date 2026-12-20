@@ -1,4 +1,5 @@
 \section{A center for a continuum of binomial laws}\label{sec:binomial}
+\ReaderPartOf{thm:binomial}%
 Let $P_t(i)=\binom mi t^i(1-t)^{m-i}$, $0\le i\le m$, with continuous
 endpoint values. The bias $t$ ranges over $[a,b]\subseteq[0,1]$.
 When $a=b$ or $m=0$ the known law suffices. Take $a<b$, $m\ge1$
@@ -9,7 +10,7 @@ and $N=m+1$. For a nonempty block of counts $[i,j)$ write
 We also write $W(C)$ for a block $C$. The following formula uses
 partitions into consecutive nonempty blocks.
 
-\begin{theorem}\label{thm:binomial}
+\begin{theorem}[Partition formula for binomial laws]\label{thm:binomial}\uses{sec:binomial, eq:entry}
 The radius of the binomial family is
 \begin{equation}\label{eq:partition}
  R=\max_{\mathcal B}\frac{\sum_{C\in\mathcal B}W(C)-1}{|\mathcal B|}.
@@ -20,6 +21,7 @@ using the entry rule \eqref{eq:entry} below. For algebraic endpoints
 both constructions require only finitely many real algebraic operations,
 comparisons and univariate root isolations.
 \end{theorem}
+\ReaderPlate{4}%
 
 For three signs on the full interval take $\{0\},\{1,2\},\{3\}$.
 Their maximum masses are $1,3/4,1$. The partition certifies $7/12$.
@@ -27,7 +29,7 @@ The partition argument tests consecutive blocks. Total variation
 ranges over all events, including disconnected sets of counts.
 We construct a law by controlling the entire overlap.
 
-\subsection{From settings to blocks}
+\subsection{From settings to blocks}\label{sec:2.1}
 Every law of error at most $\lambda$ must give each block $C$
 mass at least $W(C)-\lambda$. Summing gives the lower bound.
 For the reverse direction consider a list of increasing biases
@@ -79,7 +81,7 @@ to $[a,b]$. In particular, disjoint successive blocks have ordered
 maximizers. We have $0<R<1$ by using the two endpoints in
 \eqref{eq:path} and bounding each block weight by one.
 
-\subsection{When a height leaves a column}
+\subsection{When a height leaves a column}\label{sec:2.2}
 The finite scan buys parts of strips with late exits. For a continuum
 we can instead specify how much purchased area has already left at
 each bias. Extend the rows beyond $b$ by
@@ -175,7 +177,7 @@ Thus
 The inequality uses $s=t$ in \eqref{eq:expired} at $w$. This works
 for each $t$ and all events simultaneously.
 
-\subsection{Computing the entry heights}
+\subsection{Computing the entry heights}\label{sec:2.3}
 For $0\le j\le m$ let $A_j$ be the largest sum of $W(C)-R$ over
 partitions of the counts from zero through $j$. Write
 \[
@@ -210,6 +212,7 @@ is nondecreasing. Put
 \begin{equation}\label{eq:entry}
  v_i=\inf\{v:j(v)\ge i\},\qquad q_i=P_{v_i}(i),
 \end{equation}
+\ReaderPlate{5}%
 using $b+1$ for an empty set. To verify the second formula,
 differentiate \eqref{eq:envelope} on any open piece of constant
 winner. At positive $E$ an attaining list in \eqref{eq:expired}
@@ -228,5 +231,5 @@ including ties with zero. Integrating from $v_i$ gives
 All pieces can be found by splitting at eligibility points, $b$
 and roots of differences of nonidentical candidate polynomials.
 The block formula gives algebraic maxima for algebraic endpoints.
-This completes the exact construction. We next reduce the search
+This completes the exact construction. We next reduce the search\proves{thm:binomial}\uses{thm:path, eq:union, eq:block-derivative, eq:expired, eq:budget, eq:derivative, eq:envelope}
 cost and then remove the need to decide exact algebraic ties.

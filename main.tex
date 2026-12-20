@@ -9,6 +9,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \DeclareMathOperator{\TV}{TV}
+\input{reader-annotations}
 \title{Minimax Reconstruction of Ordered Families\\in Total Variation}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -34,6 +35,7 @@ reconstruction of the individual trials achieves only $2^{-m}$.
 \end{abstract}
 
 \section{One law for every setting}\label{sec:path}
+\ReaderPartOf{thm:path}%
 If the observation law is the same at every setting $t$, any randomized
 reconstruction has a single output law $q$. Conversely, ignoring the
 observation lets us generate any $q$. For targets $P_t$ on a finite
@@ -55,7 +57,7 @@ Order the settings. We require that whenever $s<t<u$,
 \end{equation}
 Each column has interval superlevel sets. The outcomes need no order.
 
-\begin{theorem}\label{thm:path}
+\begin{theorem}[Path formula for the minimax error]\label{thm:path}\uses{sec:path, eq:order}
 Let the settings be a nonempty finite ordered set or a compact real
 interval on which the probabilities are continuous. Under
 \eqref{eq:order},
@@ -67,6 +69,7 @@ Some maximizing list has at most $|\mathcal X|$ vertices.
 For $n$ finite settings a greedy scan constructs both a center and
 a maximizing list in at most $n$ passes.
 \end{theorem}
+\ReaderPlate{1}%
 
 The denominator counts vertices. A pair of settings gives half their
 distance, but a third setting can force a larger error. How many
@@ -76,7 +79,8 @@ To construct a center, follow the binomial partition in
 Section~\ref{sec:binomial} through the exact search in
 Section~\ref{sec:search} and the bit guarantee in Section~\ref{sec:precision}.
 
-\subsection{Area that a single law cannot cover}
+\subsection{Area that a single law cannot cover}\label{sec:1.1}
+\ReaderPlate{2}%
 Draw one column of width one per outcome. Let $H_t$ be the region
 under the heights $P_t(x)$. Each row of probabilities thus gives a
 region of area one. When rows arrive in increasing order, a point in
@@ -126,7 +130,8 @@ $(+,+,-)$ and $(-,-,+)$ masses $1/8$ and $1/24$, and put zero
 elsewhere. The overlap is $5/12$ on all three rows. At $p=4/9$
 it falls to $(5^3+4^3+4^2\cdot5)/9^3+1/24<5/12$.
 
-\subsection{Constructing the center on finitely many rows}
+\subsection{Constructing the center on finitely many rows}\label{sec:1.2}
+\ReaderPlate{3}%
 Number the rows $1,\ldots,n$. Cut each outcome column horizontally
 at its distinct probability heights and at zero. Every resulting
 strip occurs in consecutive rows. To test error $\lambda\in[0,1]$,
@@ -190,7 +195,7 @@ the vertex count can only fall, so \eqref{eq:union} shows that
 the ratio cannot decrease. This gives the asserted length bound.
 Maximize on each compact set of weakly ordered settings
 and remove repetitions. For zero radius use one vertex.
-This proves Theorem~\ref{thm:path}.
+This proves Theorem~\ref{thm:path}.\proves{thm:path}\uses{eq:order, eq:union, eq:scan}
 
 \input{binomial}
 \input{search}

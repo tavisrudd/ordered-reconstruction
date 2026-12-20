@@ -1,4 +1,5 @@
 \section{Certifying a binomial reconstruction}\label{sec:precision}
+\ReaderPartOf{thm:precision}%
 
 The location of a switch between two winning prefixes can be very
 sensitive to rounding. The probability assigned to a count is more
@@ -6,7 +7,7 @@ stable. While the two prefixes compete, the drop in that probability
 is bounded by the change in their score difference. This distinction
 lets us compute an entire law without separating nearly equal roots.
 
-\begin{theorem}\label{thm:precision}
+\begin{theorem}[Bit complexity of a certified reconstruction]\label{thm:precision}\uses{thm:binomial}
 Let $m\ge1$ and let the rational endpoints $0\le a<b\le1$ have
 numerators and denominators of at most $H$ bits. For an integer $P\ge1$
 put $N=m+1$, $D=\lceil\log_2 N\rceil$ and $B=P+H+D$.
@@ -19,13 +20,14 @@ and a rational interval $[L,U]$ of length at most $2^{-P}$ such that
 The partition witnesses the lower bound through
 Theorem~\ref{thm:binomial}.
 \end{theorem}
+\ReaderPlate{6}%
 
 The law has $N$ entries with one common denominator. For a sign
 sequence it specifies uniform placement conditional on the count.
 The cost includes finding block maxima to the required accuracy.
 It ends with the description of the law.
 
-\subsection{Rounding without losing the order}
+\subsection{Rounding without losing the order}\label{sec:4.1}
 
 Write $\varepsilon=2^{-P}$. We first count queries for the maximum
 $W(i,j)$ of a block $[i,j)$, the inclusive prefix $F_v(j)$ and
@@ -149,14 +151,14 @@ $\TV(q,\widehat q)<\varepsilon/8$. We may return
  [L,U]=[\lambda_--\delta,\ \lambda_++\delta+\varepsilon/8].
 \]
 
-\subsection{Evaluating a long block}
+\subsection{Evaluating a long block}\label{sec:4.2}
 
 A block can contain nearly all $N$ counts. To avoid summing them
 one at a time, we integrate two polynomials whose peaks have been
 scaled to one. Short expansions suffice on intervals adapted to
 the peak and the endpoints.
 
-\begin{lemma}\label{lem:peak-integral}
+\begin{lemma}[Integration of a normalized binomial polynomial]\label{lem:peak-integral}
 For integers $l,r\ge0$, put $n=l+r\ge1$, $u=l/n$ and
 \[
  f(x)=\frac{x^l(1-x)^r}{u^l(1-u)^r},\qquad 0\le x\le1,
@@ -314,5 +316,5 @@ operations and queries each, including recovery of the final
 partition by predecessor indices. The stack costs $O(N(P+D))$.
 All outer dyadic sums have at most $N$ terms on a common scale
 with $O(B)$ fractional bits. The final integer numerators sum
-to a common denominator of $O(B)$ bits. This proves
+to a common denominator of $O(B)$ bits. This proves\proves{thm:precision}\uses{thm:binomial, lem:monge, lem:peak-integral, sec:search, eq:envelope, eq:entry, eq:block-derivative}
 Theorem~\ref{thm:precision}.

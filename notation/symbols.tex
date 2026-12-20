@@ -1,269 +1,325 @@
 % paper-start
 \ReaderSymbol{paper-start}{m}
-  {Trials}{Integer}
-  {In the binomial problem the observed statistic to reconstruct is a count from zero through $m$.}
-  {The count has $m+1$ possible values.}
+  {Number of trials}{Integer}
+  {The number of independent trials in the binomial problem. The count of successes takes the values $0,\ldots,m$.}
+  {}
   {sec:binomial}
 \ReaderSymbol{paper-start}{H}
-  {Endpoint length}{Bit bound}
-  {Each numerator and denominator of the rational bias endpoints has at most $H$ bits.}
-  {The precision theorem counts bit operations.}
+  {Bit length of the endpoints}{Integer}
+  {A bound on the number of bits of each numerator and denominator of the rational endpoints of the bias interval.}
+  {}
   {thm:precision}
 \ReaderSymbol{paper-start}{P}
-  {Requested precision}{Positive integer}
-  {The certificate interval has length at most $2^{-P}$.}
-  {It encloses both the optimum and the worst error of the returned law.}
+  {Requested precision}{Integer}
+  {An integer $P\ge1$. The certified interval that contains the optimum has length at most $2^{-P}$.}
+  {}
   {thm:precision}
 
 % sec:path
 \ReaderUse{sec:path}{paper-start}{m}
-\ReaderSymbol{sec:path}{p}
-  {Common bias}{Probability}
-  {In the three-sign example each independent sign is positive with probability $p$.}
-  {The example tests the entire interval from zero to one.}
-  {sec:1.1}
-\ReaderSymbol{sec:path}{p_i}
-  {Imputed bias}{Probability}
-  {An independent reconstruction assigns probability $p_i$ of a positive sign at position $i$.}
-  {The observation does not reveal the true common bias.}
-  {sec:1.1}
-\ReaderSymbol{sec:path}{R}
-  {Minimax radius}{Distance}
-  {Choose a single output law to minimize its worst total variation distance to the target laws.}
-  {The optimal worst overlap is $1-R$.}
-  {eq:path}
-\ReaderSymbol{sec:path}{q}
-  {Reconstruction}{Probability law}
-  {Use the same law at every setting because the observation provides no information about the setting.}
-  {A law attaining $R$ is called a center.}
-  {sec:path}
-\ReaderSymbol{sec:path}{P_t}
-  {Target row}{Probability law}
-  {At setting $t$ the column for outcome $x$ has height $P_t(x)$.}
-  {Each column has interval superlevel sets in the setting order.}
-  {eq:order}
-\ReaderAlias{sec:path}{P_t}{P_s,P_u,P_{t_j},P_{t_{j+1}},P_i,P_j}
 \ReaderSymbol{sec:path}{\mathcal X}
-  {Outcomes}{Finite set}
-  {Each outcome supplies one probability column.}
-  {The settings are ordered. The outcomes need no order.}
-  {eq:order}
-\ReaderSymbol{sec:path}{k}
-  {Path length in vertices}{Positive integer}
-  {An increasing list of $k$ settings gives $k-1$ successive distances.}
-  {Divide the sum of those distances by $k$. A maximizing list needs at most one vertex per outcome.}
-  {eq:path}
+  {Outcome space}{Finite set}
+  {The finite set of outcomes on which all the laws are defined. It carries no order.}
+  {}
+  {sec:path}
 \ReaderSymbol{sec:path}{t}
   {Setting}{Index}
-  {The target row varies with the setting.}
-  {Use finitely many ordered settings or a compact interval with continuous probabilities.}
-  {thm:path}
+  {A parameter from an ordered set that selects the law $P_t$. The settings are finitely many, or they fill a compact real interval on which the probabilities are continuous.}
+  {}
+  {sec:path}
 \ReaderAlias{sec:path}{t}{t_1,t_k}
+\ReaderSymbol{sec:path}{P_t}
+  {Target law}{Probability law}
+  {The law on $\mathcal X$ at the setting $t$. For settings $s<t<u$ it satisfies $P_t(x)\ge\min\{P_s(x),P_u(x)\}$ at every outcome $x$.}
+  {}
+  {sec:path}
+\ReaderAlias{sec:path}{P_t}{P_s,P_u,P_{t_j},P_{t_{j+1}},P_i,P_j}
+\ReaderSymbol{sec:path}{q}
+  {Reconstruction law}{Probability law}
+  {A single law on $\mathcal X$ that is used at every setting. If it attains the minimax error $R$, it is called a center.}
+  {}
+  {sec:path}
+\ReaderSymbol{sec:path}{R}
+  {Minimax error}{Real number}
+  {The least worst-case distance $R=\min_q\sup_t\operatorname{TV}(P_t,q)$ over all laws $q$ on the outcome space. It is also called the radius of the family.}
+  {}
+  {sec:path}
+\ReaderSymbol{sec:path}{k}
+  {Number of vertices}{Integer}
+  {The number of settings in an increasing list $t_1<\cdots<t_k$, with $k\ge1$.}
+  {}
+  {eq:path}
 \ReaderSymbol{sec:path}{n}
-  {Number of rows}{Positive integer}
-  {The finite scan processes $n$ settings in order.}
-  {At most $n$ passes produce a center and a maximizing path.}
+  {Number of rows}{Integer}
+  {The number of settings when they are finitely many.}
+  {}
   {thm:path}
 \ReaderSymbol{sec:path}{H_t}
-  {Region under a row}{Area diagram}
-  {Draw one column of unit width and height $P_t(x)$ for each outcome.}
-  {The area is one. The new area along an increasing path equals the distance from the previous row.}
-  {eq:union}
+  {Region of a law}{Plane region}
+  {The region under the heights $P_t(x)$ when each outcome $x$ has a column of width one. Its area is one.}
+  {}
+  {sec:1.1}
 \ReaderAlias{sec:path}{H_t}{H_{t_j},H_i,H_j}
 \ReaderSymbol{sec:path}{\lambda}
-  {Trial error}{Distance}
-  {Test whether a single distribution can lie within $\lambda$ of every row.}
-  {A failed scan raises this value to the ratio of its witness path.}
+  {Error level}{Real number}
+  {A bound in $[0,1]$ on the total variation distance between one law and every row.}
+  {}
+  {sec:1.1}
+
+% sec:1.1
+\ReaderSymbol{sec:1.1}{p}
+  {Common probability of a plus sign}{Real number}
+  {The probability in $[0,1]$ that each of the independent signs is plus.}
+  {}
+  {sec:1.1}
+\ReaderSymbol{sec:1.1}{p_i}
+  {Imputed probability}{Real number}
+  {The probability of a plus sign in position $i$ under a reconstruction with independent signs.}
+  {}
+  {sec:1.1}
+
+% sec:1.2
+\ReaderSymbol{sec:1.2}{c}
+  {Required coverage}{Real number}
+  {The area $c=1-\lambda$ that the purchased strips must cover in each row.}
+  {}
   {sec:1.2}
-\ReaderSymbol{sec:path}{c}
-  {Coverage demand}{Area}
-  {Each row needs overlap $c=1-\lambda$ with the reconstruction.}
-  {The scan buys only the deficit in coverage.}
+\ReaderSymbol{sec:1.2}{L_j}
+  {Cumulative cost}{Real number}
+  {The total area purchased by the scan through row $j$, including parts that no longer occur in row $j$, with $L_0=0$.}
+  {}
   {sec:1.2}
-\ReaderSymbol{sec:path}{L_j}
-  {Cumulative expenditure}{Area}
-  {Sum all purchases through row $j$, including strips that have already expired.}
-  {Start with $L_0=0$. A final cost at most one is feasible.}
-  {eq:scan}
-\ReaderAlias{sec:path}{L_j}{L_0,L_i,L_{j-1},L_n}
-\ReaderSymbol{sec:path}{I(i,j)}
-  {Row intersection}{Area}
-  {Measure the overlap of $H_i$ and $H_j$.}
-  {At most this much of the cost through row $i$ can still cover row $j$.}
-  {eq:scan}
+\ReaderAlias{sec:1.2}{L_j}{L_0,L_i,L_{j-1},L_n}
+\ReaderSymbol{sec:1.2}{I(i,j)}
+  {Overlap of two rows}{Real number}
+  {The area $|H_i\cap H_j|$. It equals $1-\operatorname{TV}(P_i,P_j)$.}
+  {}
+  {sec:1.2}
 
 % sec:binomial
 \ReaderUse{sec:binomial}{paper-start}{m}
 \ReaderUse{sec:binomial}{sec:path}{R}
 \ReaderSymbol{sec:binomial}{a}
-  {Lower bias}{Probability}
-  {The binomial bias varies in the closed interval $[a,b]$.}
-  {When the endpoints coincide the target law is known.}
+  {Lower bias}{Real number}
+  {The lower endpoint of the interval $[a,b]\subseteq[0,1]$ of biases. After the trivial cases, $a<b$.}
+  {}
   {sec:binomial}
 \ReaderSymbol{sec:binomial}{b}
-  {Upper bias}{Probability}
-  {The last model row has bias $b$.}
-  {The extension through $b+1$ only records the exit of heights.}
+  {Upper bias}{Real number}
+  {The upper endpoint of the interval $[a,b]\subseteq[0,1]$ of biases. After the trivial cases, $a<b$.}
+  {}
   {sec:binomial}
 \ReaderSymbol{sec:binomial}{N}
   {Number of counts}{Integer}
-  {There are $N=m+1$ counts, indexed from zero through $m$.}
-  {The half-open interval $[0,N)$ includes all counts.}
+  {The number $N=m+1$ of possible counts $0,\ldots,m$.}
+  {}
+  {sec:binomial}
+\ReaderSymbol{sec:binomial}{t}
+  {Bias}{Real number}
+  {The success probability of each trial, with $a\le t\le b$.}
+  {}
   {sec:binomial}
 \ReaderSymbol{sec:binomial}{P_t}
-  {Binomial row}{Probability law}
-  {The probability of count $i$ is $\binom mi t^i(1-t)^{m-i}$.}
-  {Use continuous values at zero and one.}
+  {Binomial law}{Probability law}
+  {The law of the count of successes in $m$ trials of bias $t$, so that $P_t(i)=\binom mi t^i(1-t)^{m-i}$ for $0\le i\le m$.}
+  {}
   {sec:binomial}
 \ReaderAlias{sec:binomial}{P_t}{P_s,P_b}
-\ReaderSymbol{sec:binomial}{P_v}
-  {Row at the moving parameter}{Height vector}
-  {Through $b$ use the binomial probabilities. Beyond $b$ multiply the last row by $b+1-v$.}
-  {The extended rows impose no reconstruction constraints.}
-  {sec:2.2}
-\ReaderAlias{sec:binomial}{P_v}{P_{v'},P_{v_i}}
 \ReaderSymbol{sec:binomial}{W}
-  {Peak block mass}{Weight}
-  {Maximize the probability of a nonempty consecutive count block over the allowed biases.}
-  {The maximizing bias is clipped to $[a,b]$.}
+  {Peak mass of a block}{Function of a block}
+  {The largest probability $W(i,j)=\max_{a\le t\le b}P_t([i,j))$ of the block $[i,j)$ of counts. It is also written $W(C)$ for a block $C$.}
+  {}
   {sec:binomial}
 \ReaderSymbol{sec:binomial}{C}
-  {Count block}{Consecutive set}
-  {A block $[i,j)$ consists of counts from $i$ through $j-1$.}
-  {Every block of an optimal partition has center mass $W(C)-R$.}
-  {eq:partition}
-\ReaderSymbol{sec:binomial}{\mathcal B}
-  {Partition}{Collection of blocks}
-  {Partition all counts into consecutive nonempty blocks.}
-  {Subtract one from the sum of peak masses and divide by the number of blocks to get a radius lower bound.}
-  {eq:partition}
-\ReaderSymbol{sec:binomial}{r}
-  {Size of an optimal partition}{Integer}
-  {Grouping counts by the $r$ blocks fixes the grouped masses of every center.}
-  {At excess error $\eta$, grouped total variation from a center is at most $(r-1)\eta$.}
-  {sec:2.1}
-\ReaderSymbol{sec:binomial}{\eta}
-  {Excess error}{Nonnegative real}
-  {The candidate law has worst error at most $R+\eta$.}
-  {Each optimal block can fall short of its center mass by at most $\eta$.}
-  {sec:2.1}
-\ReaderSymbol{sec:binomial}{P_t^{m-1}}
-  {One fewer trial}{Probability law}
-  {The derivative of a block mass is $m$ times the difference of boundary probabilities for $m-1$ trials.}
-  {Out-of-range entries are zero.}
-  {eq:block-derivative}
-\ReaderAlias{sec:binomial}{P_t^{m-1}}{P^{m-1}}
-\ReaderSymbol{sec:binomial}{L}
-  {Net union area}{Function}
-  {For an increasing list ending at $t$, subtract $R$ per row from the union area and maximize.}
-  {On the bias interval $L(t)=1-R+E(t)$ and $L(b)=1$.}
-  {eq:budget}
-\ReaderSymbol{sec:binomial}{I}
-  {Overlap of rows}{Area}
-  {Intersect the regions of an earlier row and the current row.}
-  {On the extension the current row may have total mass below one.}
-  {eq:expired}
-\ReaderSymbol{sec:binomial}{E}
-  {Expired area}{Function}
-  {Maximize the earlier net union area minus the overlap with the current row, allowing zero.}
-  {This nondecreasing function starts at zero and ends at one.}
-  {eq:expired}
-\ReaderSymbol{sec:binomial}{\sigma}
-  {Last winning row}{Selector}
-  {When $E(v)>0$, take the latest earlier parameter attaining the maximum.}
-  {Set $\sigma(v)=-\infty$ at zero expired area.}
-  {sec:2.2}
-\ReaderSymbol{sec:binomial}{J}
-  {Selected columns}{Set of counts}
-  {At positive expired area select counts whose height at $\sigma(v)$ exceeds their current height.}
-  {The loss of height in these columns gives the derivative of $E$ almost everywhere.}
-  {eq:derivative}
-\ReaderSymbol{sec:binomial}{A_j}
-  {Best net prefix weight}{Real number}
-  {Maximize the sum of $W(C)-R$ over partitions through count $j$ inclusive.}
-  {The prefix contains $j+1$ counts.}
-  {sec:2.3}
-\ReaderSymbol{sec:binomial}{F_v}
-  {Cumulative heights}{Function}
-  {Sum the heights at $v$ from count zero through $j$ inclusive.}
-  {On the linear extension the sum uses scaled heights.}
-  {sec:2.3}
-\ReaderSymbol{sec:binomial}{G_j}
-  {Envelope candidate}{Function}
-  {Subtract $F_v(j)$ from $A_j$.}
-  {Candidate $j$ competes only once $v\ge e_j$. The extra zero candidate is always eligible.}
-  {eq:envelope}
-\ReaderAlias{sec:binomial}{G_j}{G_i}
-\ReaderSymbol{sec:binomial}{e_j}
-  {Eligibility threshold}{Parameter}
-  {Clip $j/m$ to the bias interval.}
-  {Starting points are ordered by count.}
-  {sec:2.3}
-\ReaderSymbol{sec:binomial}{j(v)}
-  {Winning prefix}{Index}
-  {Break ties by taking the largest eligible index attaining the envelope.}
-  {The winner moves only to the right. Index $-1$ denotes the zero candidate.}
-  {eq:envelope}
-\ReaderSymbol{sec:binomial}{v_i}
-  {Entry time}{Parameter}
-  {Take the first threshold at which the winning prefix includes count $i$.}
-  {Use $b+1$ if it never enters.}
-  {eq:entry}
-\ReaderSymbol{sec:binomial}{q_i}
-  {Center mass}{Probability}
-  {Take the height in column $i$ at its entry time $v_i$.}
-  {These masses form a single law attaining the minimax radius.}
-  {eq:entry}
-\ReaderSymbol{sec:binomial}{t}
-  {Bias}{Probability}
-  {Each trial succeeds with probability $t$ at a model setting.}
-  {Take $a\le t\le b$.}
+  {Block of counts}{Set of consecutive integers}
+  {A nonempty set $[i,j)$ of consecutive counts $i,\ldots,j-1$.}
+  {}
   {sec:binomial}
+\ReaderSymbol{sec:binomial}{\mathcal B}
+  {Partition into blocks}{Finite set of blocks}
+  {A partition of the counts $0,\ldots,m$ into consecutive nonempty blocks.}
+  {}
+  {eq:partition}
 \ReaderSymbol{sec:binomial}{v}
-  {Moving row}{Parameter}
-  {Follow column heights as the row advances from $a$ through $b+1$.}
-  {Past $b$ the heights decrease linearly to zero.}
+  {Extended parameter}{Real number}
+  {A parameter in $[a,b+1]$. Up to $b$ it is a bias, and beyond $b$ it indexes the rows that shrink to zero.}
+  {}
   {sec:2.2}
-\ReaderSymbol{sec:binomial}{w}
-  {Exit split}{Parameter}
-  {For a fixed target row $t$, take the first threshold after which the maximizing earlier row reaches $t$.}
-  {Use $b+1$ if the selector never reaches $t$.}
+\ReaderSymbol{sec:binomial}{P_v}
+  {Extended row}{Vector of heights}
+  {The binomial law at bias $v$ for $a\le v\le b$, and $P_v=(b+1-v)P_b$ for $b\le v\le b+1$.}
+  {}
+  {sec:2.2}
+\ReaderAlias{sec:binomial}{P_v}{P_{v'},P_{v_i}}
+
+% sec:2.1
+\ReaderUse{sec:2.1}{sec:path}{\lambda}
+\ReaderSymbol{sec:2.1}{r}
+  {Number of blocks}{Integer}
+  {The number of blocks in a given optimal partition.}
+  {}
+  {sec:2.1}
+\ReaderSymbol{sec:2.1}{\eta}
+  {Excess error}{Nonnegative number}
+  {The amount by which the error of a law may exceed the optimum, so that its error is at most $R+\eta$.}
+  {}
+  {sec:2.1}
+\ReaderSymbol{sec:2.1}{P_t^{m-1}}
+  {Law with one fewer trial}{Probability law}
+  {The binomial law with $m-1$ trials and bias $t$. Entries outside $0,\ldots,m-1$ are zero.}
+  {}
+  {sec:2.1}
+\ReaderAlias{sec:2.1}{P_t^{m-1}}{P^{m-1}}
+
+% sec:2.2
+\ReaderSymbol{sec:2.2}{H_v}
+  {Region of a row}{Plane region}
+  {The region under the heights $P_v(i)$ when each count $i$ has a column of width one.}
+  {}
+  {sec:2.2}
+\ReaderAlias{sec:2.2}{H_v}{H_s}
+\ReaderSymbol{sec:2.2}{I}
+  {Overlap of two rows}{Real number}
+  {The area $I(s,v)=|H_s\cap H_v|$, that is $\sum_i\min(P_s(i),P_v(i))$.}
+  {}
+  {sec:2.2}
+\ReaderSymbol{sec:2.2}{L}
+  {Best net union area}{Function on $[a,b]$}
+  {For a bias $t$, the largest value of the union area of the rows in a nonempty increasing list that ends at $t$, less $R$ for each row.}
+  {}
+  {sec:2.2}
+\ReaderSymbol{sec:2.2}{E}
+  {Expired area}{Function on $[a,b+1]$}
+  {The function $E(v)=\max\bigl(0,\max_{a\le s\le\min(v,b)}(L(s)-I(s,v))\bigr)$.}
+  {}
+  {eq:expired}
+\ReaderSymbol{sec:2.2}{\sigma}
+  {Last maximizer}{Nondecreasing function}
+  {For $E(v)>0$, the last $s$ that attains the maximum in the definition of $E(v)$. For $E(v)=0$, $\sigma(v)=-\infty$.}
+  {}
+  {sec:2.2}
+\ReaderSymbol{sec:2.2}{J}
+  {Selected columns}{Set of counts}
+  {For $E(v)>0$, the set $J(v)=\{i:P_{\sigma(v)}(i)>P_v(i)\}$. For $E(v)=0$ it is empty.}
+  {}
+  {sec:2.2}
+\ReaderSymbol{sec:2.2}{q_i}
+  {Mass of a center}{Real number}
+  {The integral of $-P'_v(i)$ over those $v\in[a,b+1]$ for which count $i$ belongs to $J(v)$. The law with these masses attains the error $R$.}
+  {}
+  {sec:2.2}
+\ReaderSymbol{sec:2.2}{w}
+  {Splitting point}{Real number}
+  {For a fixed row $t$, the infimum of the $v\ge t$ with $\sigma(v)\ge t$, or $b+1$ if there is none.}
+  {}
   {sec:2.2}
 
+% sec:2.3
+\ReaderUse{sec:2.3}{sec:2.2}{E}
+\ReaderUse{sec:2.3}{sec:2.2}{J}
+\ReaderUse{sec:2.3}{sec:2.2}{\sigma}
+\ReaderUse{sec:2.3}{sec:2.2}{H_v}
+\ReaderSymbol{sec:2.3}{A_j}
+  {Best net prefix weight}{Real number}
+  {The largest sum of $W(C)-R$ over the blocks $C$ of a partition of the counts $0,\ldots,j$.}
+  {}
+  {sec:2.3}
+\ReaderSymbol{sec:2.3}{F_v}
+  {Cumulative heights}{Function of a count}
+  {The sum $F_v(j)=\sum_{i=0}^jP_v(i)$.}
+  {}
+  {sec:2.3}
+\ReaderSymbol{sec:2.3}{G_j}
+  {Envelope candidate}{Function of $v$}
+  {The function $G_j(v)=A_j-F_v(j)$ for $0\le j\le m$. The candidate with index $-1$ is the constant zero.}
+  {}
+  {sec:2.3}
+\ReaderAlias{sec:2.3}{G_j}{G_i}
+\ReaderSymbol{sec:2.3}{e_j}
+  {Start of eligibility}{Real number}
+  {The number $e_j=\min(b,\max(a,j/m))$. Candidate $j$ is eligible for $v\ge e_j$.}
+  {}
+  {sec:2.3}
+\ReaderSymbol{sec:2.3}{j(v)}
+  {Winning candidate}{Index}
+  {The largest index of an eligible candidate that attains the maximum $E(v)$. It can be $-1$.}
+  {}
+  {sec:2.3}
+\ReaderSymbol{sec:2.3}{v_i}
+  {Entry point}{Real number}
+  {The infimum $v_i=\inf\{v:j(v)\ge i\}$, or $b+1$ if this set is empty.}
+  {}
+  {eq:entry}
+\ReaderSymbol{sec:2.3}{q_i}
+  {Mass of a center}{Real number}
+  {The height $q_i=P_{v_i}(i)$ of column $i$ at its entry point. The law with these masses attains the error $R$.}
+  {}
+  {eq:entry}
+
 % sec:search
+\ReaderUse{sec:search}{paper-start}{m}
 \ReaderUse{sec:search}{sec:path}{R}
 \ReaderUse{sec:search}{sec:binomial}{W}
 \ReaderUse{sec:search}{sec:binomial}{N}
-\ReaderUse{sec:search}{sec:binomial}{e_j}
 \ReaderUse{sec:search}{sec:binomial}{a}
 \ReaderUse{sec:search}{sec:binomial}{b}
 \ReaderSymbol{sec:search}{r}
-  {Shortest certificate}{Number of blocks}
-  {Use the fewest blocks among partitions attaining the optimal ratio.}
-  {Their maximizing biases give $r$ vertices and $r-1$ gaps.}
+  {Fewest blocks}{Integer}
+  {The smallest number of blocks in a partition that attains the maximum in the partition formula for $R$.}
+  {}
   {sec:search}
-\ReaderSymbol{sec:search}{V_h}
-  {Best total weight}{Dynamic programming value}
-  {For $V_h(j)$ partition $[0,j)$ into exactly $h$ blocks and maximize the sum of their peak masses.}
-  {Without an argument the value refers to all $N$ counts.}
+
+% proof-lem:monge
+\ReaderSymbol{proof-lem:monge}{u}
+  {Maximizer of the outer block}{Real number}
+  {A bias in $[a,b]$ that maximizes the mass of the block $[i,l)$.}
+  {}
+  {lem:monge}
+\ReaderSymbol{proof-lem:monge}{v}
+  {Maximizer of the inner block}{Real number}
+  {A bias in $[a,b]$ that maximizes the mass of the block $[j,k)$.}
+  {}
+  {lem:monge}
+
+% sec:3.1
+\ReaderSymbol{sec:3.1}{V_h}
+  {Best weight with a given number of blocks}{Function of a count}
+  {For $j\ge h$, $V_h(j)$ is the largest sum of $W(C)$ over the blocks $C$ of a partition of $[0,j)$ into exactly $h$ blocks. Without an argument, $V_h=V_h(N)$.}
+  {}
   {sec:3.1}
-\ReaderAlias{sec:search}{V_h}{V_1,V_{h-1},V_{h+1}}
-\ReaderSymbol{sec:search}{h}
-  {Layer}{Positive integer}
-  {The layer counts blocks in a partition.}
-  {Stop at the first failure of the ratio to increase or at $N$ blocks.}
+\ReaderAlias{sec:3.1}{V_h}{V_1,V_{h-1},V_{h+1}}
+\ReaderSymbol{sec:3.1}{h}
+  {Number of blocks}{Integer}
+  {The exact number of blocks in the partitions of one layer of the computation.}
+  {}
   {sec:3.1}
-\ReaderSymbol{sec:search}{D_j}
-  {Penalized prefix optimum}{Real number}
-  {On $[0,j)$ maximize total peak weight less $R$ per block.}
-  {Use $D_0=0$. For $j>0$ this equals $A_{j-1}$, and $D_N=1$.}
+\ReaderSymbol{sec:3.1}{x_i}
+  {Cuts of the shorter list}{Integers}
+  {The cuts $0=x_0<\cdots<x_{h-1}=N$ of an optimal partition into $h-1$ blocks.}
+  {}
+  {sec:3.1}
+\ReaderAlias{sec:3.1}{x_i}{x_0,x_{h-1},x_{i-1}}
+\ReaderSymbol{sec:3.1}{y_i}
+  {Cuts of the longer list}{Integers}
+  {The cuts $0=y_0<\cdots<y_{h+1}=N$ of an optimal partition into $h+1$ blocks.}
+  {}
+  {sec:3.1}
+\ReaderAlias{sec:3.1}{y_i}{y_0,y_{h+1},y_{i+1},y_h}
+
+% sec:3.2
+\ReaderUse{sec:3.2}{sec:2.3}{e_j}
+\ReaderSymbol{sec:3.2}{D_j}
+  {Best net weight of a prefix}{Real number}
+  {The largest sum of $W(C)-R$ over the blocks $C$ of a partition of $[0,j)$, with $D_0=0$.}
+  {}
   {sec:3.2}
-\ReaderAlias{sec:search}{D_j}{D_i,D_0,D_N}
-\ReaderSymbol{sec:search}{A_{j-1}}
-  {Inclusive prefix value}{Real number}
-  {The prefix ending at count $j-1$ is the first $j$ counts.}
-  {This relates the two index conventions by $A_{j-1}=D_j$.}
-  {sec:3.2}
+\ReaderDetail{sec:3.2}{D_j}{fact}{$D_j=A_{j-1}$ for $j\ge1$, and $D_N=1$.}
+\ReaderAlias{sec:3.2}{D_j}{D_i,D_0,D_N}
+\ReaderSymbol{sec:3.2}{A_{j-1}}
+  {Best net prefix weight}{Real number}
+  {The largest sum of $W(C)-R$ over the blocks $C$ of a partition of the counts $0,\ldots,j-1$.}
+  {}
+  {sec:2.3}
 
 % sec:precision
 \ReaderUse{sec:precision}{paper-start}{m}
@@ -274,257 +330,480 @@
 \ReaderUse{sec:precision}{sec:binomial}{a}
 \ReaderUse{sec:precision}{sec:binomial}{b}
 \ReaderUse{sec:precision}{sec:binomial}{W}
-\ReaderUse{sec:precision}{sec:binomial}{A_j}
-\ReaderUse{sec:precision}{sec:binomial}{F_v}
-\ReaderUse{sec:precision}{sec:binomial}{e_j}
+\ReaderUse{sec:precision}{sec:binomial}{P_v}
+\ReaderUse{sec:precision}{sec:2.3}{F_v}
 \ReaderSymbol{sec:precision}{D}
-  {Index length}{Integer}
-  {Take the ceiling of the base-two logarithm of $N$.}
-  {This controls the precision needed when errors accumulate across the counts.}
+  {Bit length of the number of counts}{Integer}
+  {The number $D=\lceil\log_2N\rceil$.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:precision}{B}
-  {Bit complexity parameter}{Integer}
-  {Add the requested precision $P$, endpoint bound $H$ and index length $D$.}
-  {The total bit cost is $N$ times a polynomial in $B$.}
+  {Size parameter}{Integer}
+  {The sum $B=P+H+D$. The algorithm uses $N\,\mathrm{poly}(B)$ bit operations.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:precision}{\widehat q}
-  {Certified output}{Rational probability law}
-  {Normalize the computed masses by their sum to obtain a law on counts.}
-  {Its worst error is at most $U$, within $2^{-P}$ of the optimum.}
+  {Computed law}{Rational probability law}
+  {The law on the counts $0,\ldots,m$ that the algorithm returns. Its worst error over the biases in $[a,b]$ is at most $U$.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:precision}{L}
   {Certified lower bound}{Rational number}
-  {A partition witnesses the lower bound on the optimum.}
-  {Together with $U$ this brackets the minimax radius.}
+  {The lower endpoint of the returned interval, with $L\le R$ and $U-L\le2^{-P}$.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:precision}{U}
   {Certified upper bound}{Rational number}
-  {Bound the worst error of the returned law uniformly over the bias interval.}
-  {The certificate ensures $U-L\le 2^{-P}$.}
+  {The upper endpoint of the returned interval. It bounds the worst error of $\widehat q$ over the biases in $[a,b]$, and $U-L\le2^{-P}$.}
+  {}
   {thm:precision}
-\ReaderSymbol{sec:precision}{\varepsilon}
-  {Target accuracy}{Positive real}
-  {The requested width of the certificate interval is $2^{-P}$.}
-  {The error budget includes discretization and normalization.}
+\ReaderSymbol{sec:precision}{t}
+  {Precision of a query}{Integer}
+  {A query at precision $t$ returns a multiple of $2^{-t}$ in $[0,1]$ with absolute error at most $2^{-t}$.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\delta}
-  {Partition tolerance}{Positive real}
-  {The perturbed partition optimum differs from the true radius by at most $\delta=2^{-P-2D-9}$.}
-  {The bisection also stops at width $\delta$.}
+
+% sec:4.1
+\ReaderUse{sec:4.1}{sec:2.3}{A_j}
+\ReaderUse{sec:4.1}{sec:2.3}{e_j}
+\ReaderSymbol{sec:4.1}{\varepsilon}
+  {Target accuracy}{Real number}
+  {The number $\varepsilon=2^{-P}$, which bounds the length of the certified interval.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\eta}
-  {Block query tolerance}{Positive real}
-  {Approximate the peak block weight to absolute error at most $\delta\,2^{-2D-3}$.}
-  {A deterministic correction then preserves the ordering of winning cuts.}
+\ReaderSymbol{sec:4.1}{\delta}
+  {Weight tolerance}{Real number}
+  {The number $\delta=2^{-P-2D-9}$. It bounds the error of each corrected block weight.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{w_{ij}}
-  {Approximate block weight}{Rational number}
-  {Query the maximum mass on the count block $[i,j)$.}
-  {The error before correction is at most $\eta$.}
+\ReaderSymbol{sec:4.1}{\eta}
+  {Query tolerance for blocks}{Real number}
+  {The number $\eta=\delta\,2^{-2D-3}$, which bounds the error of each block query before correction.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\widetilde W}
-  {Corrected block weight}{Function}
-  {Add $4\eta\,ij$ to the approximate weight for $[i,j)$.}
-  {The correction protects the quadrangle inequality against rounding.}
+\ReaderSymbol{sec:4.1}{w_{ij}}
+  {Queried block weight}{Rational number}
+  {The query result for $W(i,j)$, with error at most $\eta$.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\widetilde R}
-  {Perturbed radius}{Partition optimum}
-  {Use the corrected block weights in the partition ratio.}
-  {Its distance from $R$ is at most $\delta$.}
+\ReaderSymbol{sec:4.1}{\widetilde W}
+  {Corrected block weight}{Function of a block}
+  {The function $\widetilde W(i,j)=w_{ij}+4\eta\,ij$. It differs from $W(i,j)$ by at most $\delta$.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\lambda_-}
-  {Last feasible penalty}{Bisection endpoint}
-  {At this penalty the best corrected net partition weight is at least one.}
-  {Subtract $\delta$ to certify a lower bound for $R$.}
+\ReaderSymbol{sec:4.1}{\widetilde R}
+  {Perturbed radius}{Real number}
+  {The largest partition ratio when the corrected weights $\widetilde W$ replace $W$. It differs from $R$ by at most $\delta$.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\lambda_+}
-  {Infeasible penalty}{Bisection endpoint}
-  {At this penalty the best corrected net partition weight is below one.}
-  {Add $\delta$ and the allowance for reconstructing the law to obtain $U$.}
+\ReaderSymbol{sec:4.1}{\lambda}
+  {Trial penalty}{Real number}
+  {The amount in $[-1,2]$ subtracted for each block in one step of the bisection.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\widetilde A_j}
-  {Computed prefix optimum}{Real number}
-  {Maximize corrected net block weights through count $j$ using penalty $\lambda_-$.}
-  {The error relative to $A_j$ is at most $3N\delta$.}
+\ReaderSymbol{sec:4.1}{\lambda_-}
+  {Last feasible penalty}{Rational number}
+  {The last endpoint $\lambda$ of the bisection at which some partition has sum of $\widetilde W(i,j)-\lambda$ at least one.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{M}
-  {Grid resolution}{Integer}
-  {Divide each of the model interval and the extension into $M=2^{P+2D+7}$ equal parts.}
-  {The implementation searches intervals of indices without enumerating the full grid.}
+\ReaderSymbol{sec:4.1}{\lambda_+}
+  {Infeasible penalty}{Rational number}
+  {The last endpoint $\lambda$ of the bisection at which every partition has sum of $\widetilde W(i,j)-\lambda$ below one.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{s_i}
+\ReaderSymbol{sec:4.1}{\widetilde A_j}
+  {Computed prefix weight}{Rational number}
+  {The largest sum of $\widetilde W-\lambda_-$ over the blocks of a partition of the counts $0,\ldots,j$.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{M}
+  {Grid size}{Integer}
+  {The number $M=2^{P+2D+7}$ of equal parts into which each of $[a,b]$ and $[b,b+1]$ is divided.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{x_k}
+  {Grid point}{Rational number}
+  {One of the successive grid points $x_0,\ldots,x_{2M}$ of $[a,b+1]$.}
+  {}
+  {sec:4.1}
+\ReaderAlias{sec:4.1}{x_k}{x_0,x_{2M}}
+\ReaderSymbol{sec:4.1}{G_j}
+  {Exact candidate}{Function of $v$}
+  {The function $G_j(v)=A_j-F_v(j)$. The candidate $G_{-1}$ is the constant zero.}
+  {}
+  {sec:4.1}
+\ReaderAlias{sec:4.1}{G_j}{G_{-1},G_l}
+\ReaderSymbol{sec:4.1}{s_i}
   {Exact grid entry}{Index}
-  {Take the first grid index where the largest eligible winning prefix reaches count $i$.}
-  {Use $2M$ if it never does.}
+  {The first grid index at which the largest eligible maximizer among the exact candidates $G_j$ is at least $i$, or $2M$ if there is none.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\widetilde s_i}
+\ReaderSymbol{sec:4.1}{\widetilde s_i}
   {Computed grid entry}{Index}
-  {Use the corrected candidates to find when the winning prefix first includes count $i$.}
-  {The proof bounds the height error even if the entry index moves.}
+  {The first grid index at which the largest eligible maximizer among the computed candidates $\widetilde G_j$ is at least $i$, or $2M$ if there is none.}
+  {}
   {sec:4.1}
-\ReaderSymbol{sec:precision}{\xi}
-  {Prefix query tolerance}{Positive real}
-  {The cumulative probability query has error at most $\delta/(8\cdot 2^D M)$.}
-  {This sets the largest requested precision in the algorithm.}
-  {sec:4.1}
-\ReaderSymbol{sec:precision}{\widetilde G_j}
-  {Corrected envelope candidate}{Function of grid index}
-  {Subtract the approximate cumulative mass from the computed prefix optimum and add $4\xi(j+1)k$ at grid index $k$.}
-  {Keep the extra candidate at index $-1$ equal to zero.}
-  {sec:4.1}
-\ReaderSymbol{sec:precision}{E}
-  {Candidate error bound}{Positive real}
-  {A computed eligible candidate differs from its exact value by at most $5N\delta$.}
-  {This bound is used when the exact and rounded winners switch at different indices.}
-  {sec:4.1}
-\ReaderSymbol{sec:precision}{y_i}
-  {Computed height}{Rational mass}
-  {Query the mass of count $i$ at its computed grid entry.}
-  {Normalize these heights to obtain the output law.}
-  {sec:4.1}
-\ReaderSymbol{sec:precision}{S}
-  {Normalizing mass}{Positive real}
-  {Add the computed heights $y_i$ before dividing each by their sum.}
-  {The change from normalization in absolute sum is $\lvert S-1\rvert$.}
-  {sec:4.1}
-\ReaderSymbol{sec:precision}{K}
-  {Integral precision}{Integer}
-  {Approximate the integral of the normalized peak within $5\cdot2^{-K}$.}
-  {The integration lemma assumes $K\ge3$.}
-  {lem:peak-integral}
-\ReaderSymbol{sec:precision}{f}
-  {Normalized peak}{Polynomial}
-  {Divide $x^l(1-x)^r$ by its value at the mode $u=l/(l+r)$.}
-  {Omit zero-exponent factors. The maximum height is one.}
-  {lem:peak-integral}
-\ReaderSymbol{sec:precision}{G_j}
-  {Exact envelope candidate}{Function}
-  {At a grid point subtract the cumulative height through count $j$ from the exact net prefix weight.}
-  {The zero candidate is indexed by $-1$.}
-  {sec:4.1}
-\ReaderAlias{sec:precision}{G_j}{G_{-1},G_l}
-\ReaderSymbol{sec:precision}{q_i}
-  {Exact center mass}{Probability}
-  {This is the height of count $i$ at the exact continuous entry time.}
-  {It serves as a reference for the grid error estimate.}
+\ReaderSymbol{sec:4.1}{q_i}
+  {Mass of the exact center}{Real number}
+  {The height of column $i$ at its exact entry point, which is the first parameter at which the largest eligible maximizer among the candidates $G_j$ is at least $i$, or $b+1$ if there is none. These masses form a center.}
+  {}
   {eq:entry}
-\ReaderSymbol{sec:precision}{T(x)}
-  {Logarithmic drop}{Function}
-  {Take the negative logarithm of the normalized peak at $x$.}
-  {Use interior points to estimate the Taylor remainder.}
-  {proof-lem:peak-integral}
+\ReaderSymbol{sec:4.1}{q}
+  {Exact center}{Probability law}
+  {The center with the masses $q_i$ obtained from the exact entry points.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{\xi}
+  {Query tolerance for prefixes}{Real number}
+  {The number $\xi=\delta/(8\cdot2^DM)$.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{f_{jk}}
+  {Queried prefix}{Rational number}
+  {The query result for $F_{x_k}(j)$, with error at most $\xi$.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{\widetilde G_j}
+  {Computed candidate}{Function of a grid index}
+  {The function $\widetilde G_j(k)=\widetilde A_j-f_{jk}+4\xi(j+1)k$, with $\widetilde G_{-1}=0$.}
+  {}
+  {sec:4.1}
+\ReaderAlias{sec:4.1}{\widetilde G_j}{\widetilde G_{-1}}
+\ReaderSymbol{sec:4.1}{E}
+  {Candidate error bound}{Real number}
+  {The number $E=5N\delta$, which bounds the error of each computed candidate at a grid point.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{r}
+  {Earlier switch index}{Index}
+  {The smaller of $s_i$ and $\widetilde s_i$ when they differ.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{h}
+  {Later switch index}{Index}
+  {The larger of $s_i$ and $\widetilde s_i$ when they differ.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{C}
+  {Score difference}{Function of a grid index}
+  {The difference $C(k)=G_j(x_k)-G_l(x_k)$ of two exact candidates. Here $j$ wins at $r$ in the system, exact or computed, that switches first, and $l$ wins at $h-1$ in the other.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{y_i}
+  {Computed height}{Rational number}
+  {The query result for $P_{x_{\widetilde s_i}}(i)$, with error at most $\delta$.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{S}
+  {Sum of the computed heights}{Rational number}
+  {The sum $S=\sum_iy_i$, by which the heights are divided to give $\widehat q$.}
+  {}
+  {sec:4.1}
+
+% sec:4.2
+\ReaderUse{sec:4.2}{sec:4.1}{\xi}
+\ReaderSymbol{sec:4.2}{l}
+  {First exponent}{Integer}
+  {The exponent $l\ge0$ of $x$ in the normalized polynomial $f$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{r}
+  {Second exponent}{Integer}
+  {The exponent $r\ge0$ of $1-x$ in the normalized polynomial $f$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{n}
+  {Degree}{Integer}
+  {The degree $n=l+r\ge1$ of the normalized polynomial $f$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{u}
+  {Location of the peak}{Rational number}
+  {The point $u=l/n$ at which $f$ attains its maximum one.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{f}
+  {Normalized polynomial}{Polynomial on $[0,1]$}
+  {The polynomial $f(x)=x^l(1-x)^r/(u^l(1-u)^r)$, where factors with exponent zero are omitted.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{K}
+  {Accuracy of an integral}{Integer}
+  {An integer $K\ge3$. The integral of $f$ is computed with error at most $5\cdot2^{-K}$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{sec:4.2}{e}
+  {Error of an integral}{Real number}
+  {The bound $e=5\cdot2^{-K}$ on the error of each of the two integrals.}
+  {}
+  {sec:4.2}
+\ReaderSymbol{sec:4.2}{y}
+  {Maximizing log odds}{Real number}
+  {The logarithm of the odds $z/(1-z)$ at the bias $z\in(0,1)$ that maximizes the mass of the block $[i,j)$ over all biases in $[0,1]$, for $0<i<j<N$.}
+  {}
+  {sec:4.2}
+\ReaderSymbol{sec:4.2}{\gamma}
+  {Tolerance for the maximizing bias}{Real number}
+  {The number $\gamma=2^{-t-6}/m$, where $t$ is the precision of the query.}
+  {}
+  {sec:4.2}
+\ReaderSymbol{sec:4.2}{J}
+  {Length of a series}{Integer}
+  {The truncation order $J=t+4D+20$ of the logarithm series.}
+  {}
+  {sec:4.2}
+
+% proof-lem:peak-integral
+\ReaderSymbol{proof-lem:peak-integral}{y}
+  {Imaginary part}{Real number}
+  {A real number with $|y|\le d(x)/2$, so that $f$ is estimated at $x+\mathrm iy$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{T}
+  {Negative logarithm}{Function on $(0,1)$}
+  {The function $T(x)=-\log f(x)$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{d}
+  {Distance to the special points}{Function on $(0,1)$}
+  {The function $d(x)=\min(x,1-x,|x-u|)$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{s}
+  {Center of a piece}{Real number}
+  {A point with $d(s)>0$ about which $f$ is expanded in powers of $x-s$. In the computation it is the rational midpoint of a piece.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{p}
+  {Working precision}{Integer}
+  {The number $p=K+\lceil\log_2(n+1)\rceil+5$ of significant binary digits in the computation of $f(s)$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{c_j}
+  {Taylor coefficient}{Rational number}
+  {The coefficient of $h^j$ in $(1+h/s)^l(1-h/(1-s))^r$, for $j<K$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{A}
+  {Bound on the truncated series}{Integer}
+  {The number $A=\lceil1+\sum_{j<K}|c_j|\rceil$.}
+  {}
+  {lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{J}
+  {Cutoff exponent}{Integer}
+  {The number $J=K+2+\lceil\log_2A\rceil$. A rounded value of $f(s)$ below $2^{-J}$ is replaced by zero.}
+  {}
+  {lem:peak-integral}
 
 % sec:windows
-\ReaderSymbol{sec:windows}{p}
-  {First bias}{Probability}
-  {Compare the binomial law at $p$ with that at $q$.}
-  {The angular separation controls their affinity.}
-  {eq:angular-affinity}
-\ReaderSymbol{sec:windows}{q}
-  {Second bias}{Probability}
-  {Here $q$ is a scalar parameter of a second binomial law.}
-  {The pairwise overlap is symmetric in the two biases.}
-  {eq:angular-affinity}
+\ReaderUse{sec:windows}{paper-start}{m}
 \ReaderSymbol{sec:windows}{a}
-  {Window start}{Probability}
-  {The left endpoint of the bias interval can vary with $m$.}
-  {For the full range take zero.}
+  {Lower bias}{Real number}
+  {The lower endpoint of the interval $[a,b]\subseteq[0,1]$ of biases. It may depend on $m$.}
+  {}
   {sec:windows}
 \ReaderSymbol{sec:windows}{b}
-  {Window end}{Probability}
-  {The right endpoint of the bias interval can vary with $m$.}
-  {For the full range take one.}
+  {Upper bias}{Real number}
+  {The upper endpoint of the interval $[a,b]\subseteq[0,1]$ of biases. It may depend on $m$.}
+  {}
   {sec:windows}
-\ReaderUse{sec:windows}{paper-start}{m}
 \ReaderSymbol{sec:windows}{R_m}
-  {Binomial radius}{Distance}
-  {Minimize the worst total variation error for $m$ trials and biases in $[a,b]$.}
-  {The endpoints may vary with $m$. The optimal worst overlap is $1-R_m$.}
+  {Binomial radius}{Real number}
+  {The minimax total variation error of the binomial laws with $m$ trials and biases in $[a,b]$.}
+  {}
   {sec:windows}
 \ReaderSymbol{sec:windows}{\theta}
-  {Angular coordinate}{Function}
-  {Map a bias $p$ to $2\arcsin\sqrt p$.}
-  {The full bias interval becomes $[0,\pi]$.}
+  {Angular coordinate}{Function on $[0,1]$}
+  {The function $\theta(p)=2\arcsin\sqrt p$, with values in $[0,\pi]$.}
+  {}
   {sec:windows}
 \ReaderSymbol{sec:windows}{\ell_m}
-  {Angular width}{Length}
-  {Subtract the angle of the lower endpoint from the angle of the upper endpoint.}
-  {The endpoints can vary with the number of trials.}
+  {Angular width}{Real number}
+  {The width $\ell_m=\theta(b)-\theta(a)$ of the bias interval in the angular coordinate.}
+  {}
   {sec:windows}
 \ReaderSymbol{sec:windows}{U_m}
-  {Scaled window}{Length}
-  {Multiply the angular width by $\sqrt m$.}
-  {Bounded and growing windows require different estimates.}
+  {Scaled width}{Real number}
+  {The number $U_m=\sqrt m\,\ell_m$.}
+  {}
+  {sec:windows}
+\ReaderSymbol{sec:windows}{p}
+  {Smaller bias}{Real number}
+  {The smaller of two biases $p<q$ whose binomial laws are compared.}
+  {}
+  {sec:windows}
+\ReaderSymbol{sec:windows}{q}
+  {Larger bias}{Real number}
+  {The larger of two biases $p<q$ whose binomial laws are compared.}
+  {}
+  {sec:windows}
+\ReaderSymbol{sec:windows}{P_p}
+  {Binomial law}{Probability law}
+  {The law of the count of successes in $m$ trials of bias $p$, and likewise for other biases.}
+  {}
+  {sec:binomial}
+\ReaderAlias{sec:windows}{P_p}{P_q}
+\ReaderSymbol{sec:windows}{h}
+  {Angular separation}{Real number}
+  {The difference $h=\theta(q)-\theta(p)$ for two biases $p<q$.}
+  {}
   {sec:windows}
 \ReaderSymbol{sec:windows}{B}
   {Affinity}{Real number}
-  {Sum the geometric means of the two binomial probabilities over all counts.}
-  {For angular separation $h$ the result is $\cos(h/2)^m$.}
+  {The sum $B=\sum_{i=0}^m\sqrt{P_p(i)P_q(i)}$, which equals $\cos(h/2)^m$.}
+  {}
   {eq:angular-affinity}
 \ReaderSymbol{sec:windows}{\omega}
-  {Pairwise overlap}{Function}
-  {Subtract the total variation distance of two binomial laws from one.}
-  {For an increasing path the adjacent overlaps enter the numerator together with an initial one.}
-  {eq:overlap-path}
-\ReaderSymbol{sec:windows}{h}
-  {Angular gap}{Length}
-  {This is the angular separation between the two biases under comparison.}
-  {The width theorem estimates typical gaps on optimal paths.}
-  {eq:angular-affinity}
+  {Overlap}{Function of two biases}
+  {The overlap $\omega(p,q)=1-\operatorname{TV}(P_p,P_q)$.}
+  {}
+  {sec:windows}
 \ReaderSymbol{sec:windows}{k}
-  {Number of gaps}{Positive integer}
-  {A path from $p_0$ through $p_k$ has $k$ gaps and $k+1$ vertices.}
-  {The denominator of the overlap ratio counts the vertices.}
+  {Number of gaps}{Integer}
+  {The number $k\ge1$ of gaps in a path $p_0<\cdots<p_k$ in $[a,b]$. The path has $k+1$ vertices.}
+  {}
   {eq:overlap-path}
-\ReaderSymbol{sec:windows}{\Phi}
+\ReaderSymbol{sec:windows}{p_j}
+  {Vertex of a path}{Real number}
+  {One of the biases $a\le p_0<\cdots<p_k\le b$ of a path.}
+  {}
+  {sec:windows}
+\ReaderAlias{sec:windows}{p_j}{p_0,p_k,p_{j-1}}
+
+% sec:5.1
+\ReaderSymbol{sec:5.1}{\Phi}
   {Normal distribution function}{Function}
-  {Evaluate the probability that a standard normal variable lies at or below the argument.}
-  {The Gaussian approximation in the bounded window needs the endpoint condition for a positive limit.}
+  {The distribution function of the standard normal law.}
+  {}
+  {sec:5.1}
+\ReaderSymbol{sec:5.1}{u}
+  {Limit of the scaled width}{Nonnegative number}
+  {The limit of $U_m$ as $m\to\infty$, assumed finite.}
+  {}
   {thm:critical}
-\ReaderSymbol{sec:windows}{u}
-  {Limiting window size}{Nonnegative real}
-  {In the bounded regime $U_m$ converges to $u$.}
-  {For positive $u$ also require $m\min(a,1-b)\to\infty$.}
+
+% proof-thm:critical
+\ReaderSymbol{proof-thm:critical}{t}
+  {Bias}{Real number}
+  {A bias in $[a,b]$. In the integral for the likelihood ratio it runs from $p$ to $q$.}
+  {}
   {thm:critical}
-\ReaderSymbol{sec:windows}{H_m}
-  {Typical scaled gap}{Positive real}
-  {For a growing window take $\sqrt{8\log U_m}$.}
-  {All but a vanishing proportion of optimal gaps have angular size close to $H_m/\sqrt m$ in relative terms.}
+\ReaderSymbol{proof-thm:critical}{v}
+  {Variance function}{Function on $[0,1]$}
+  {The variance $v(t)=t(1-t)$ of one trial with bias $t$.}
+  {}
+  {thm:critical}
+\ReaderSymbol{proof-thm:critical}{c}
+  {Threshold}{Real number}
+  {The mean of $t$ on $[p,q]$ with weights $1/v(t)$. The likelihood ratio $P_q(i)/P_p(i)$ crosses one at $i=mc$.}
+  {}
+  {thm:critical}
+\ReaderSymbol{proof-thm:critical}{X}
+  {One trial}{Random variable}
+  {A Bernoulli variable with mean $t$.}
+  {}
+  {thm:critical}
+\ReaderSymbol{proof-thm:critical}{\delta}
+  {Transition width}{Real number}
+  {The width of the interval on which a smooth cutoff changes between zero and one.}
+  {}
+  {thm:critical}
+\ReaderSymbol{proof-thm:critical}{D}
+  {Limiting distance of a gap}{Function}
+  {The function $D(x)=2\Phi(x/2)-1$ for $x\ge0$.}
+  {}
+  {thm:critical}
+
+% sec:5.2
+\ReaderSymbol{sec:5.2}{H_m}
+  {Scale of an optimal gap}{Real number}
+  {The number $H_m=\sqrt{8\log U_m}$.}
+  {}
   {thm:wide}
-\ReaderSymbol{sec:windows}{k_m}
-  {Optimal gap count}{Integer}
-  {Count successive gaps on any optimal path for $m$ trials.}
-  {When $U_m$ diverges this count is asymptotic to $U_m/H_m$.}
+\ReaderSymbol{sec:5.2}{k_m}
+  {Gaps of an optimal path}{Integer}
+  {The number of gaps of the given optimal path for $m$ trials.}
+  {}
   {thm:wide}
 
 % proof-thm:wide
 \ReaderSymbol{proof-thm:wide}{U}
-  {Scaled width}{Shorthand}
-  {Write $U=U_m$ in the growing window proof.}
-  {The interval may touch either endpoint of the bias range.}
-  {proof-thm:wide}
+  {Scaled width}{Real number}
+  {Short for $U_m=\sqrt m\,\ell_m$.}
+  {}
+  {thm:wide}
 \ReaderSymbol{proof-thm:wide}{H}
-  {Scaled gap}{Shorthand}
-  {Write $H=H_m$ for the leading size of a gap in scaled angular units.}
-  {Divide by $\sqrt m$ to recover the angular scale.}
-  {proof-thm:wide}
+  {Scale of an optimal gap}{Real number}
+  {Short for $H_m=\sqrt{8\log U_m}$.}
+  {}
+  {thm:wide}
 \ReaderSymbol{proof-thm:wide}{K}
-  {Reference gap count}{Real number}
-  {Divide the scaled width $U$ by $H$.}
-  {The comparison path uses $\lfloor K\rfloor$ equal gaps.}
-  {proof-thm:wide}
+  {Asymptotic number of gaps}{Real number}
+  {The ratio $K=U/H$.}
+  {}
+  {thm:wide}
+\ReaderSymbol{proof-thm:wide}{\delta}
+  {Relative shortfall}{Real number}
+  {A fixed number $0<\delta<1$. Gaps of length at most $(1-\delta)H/\sqrt m$ are shown to be rare.}
+  {}
+  {thm:wide}
 \ReaderSymbol{proof-thm:wide}{\rho}
-  {Boundary width}{Angle}
-  {Exclude a strip of width $\ell_m/\sqrt U$ at each endpoint of the full angular range for the interior estimate.}
-  {The short-gap bound still applies at the boundary.}
-  {eq:interior-gap}
+  {Width of the boundary strips}{Angle}
+  {The angle $\rho=\ell_m/\sqrt U$. The interior estimate concerns angles in $[\rho,\pi-\rho]$.}
+  {}
+  {thm:wide}
+\ReaderSymbol{proof-thm:wide}{P}
+  {First Bernoulli law}{Probability law}
+  {The Bernoulli law with parameter $p$.}
+  {}
+  {thm:wide}
+\ReaderSymbol{proof-thm:wide}{Q}
+  {Second Bernoulli law}{Probability law}
+  {The Bernoulli law with parameter $q$.}
+  {}
+  {thm:wide}
 \ReaderSymbol{proof-thm:wide}{Y}
   {Tilted log ratio}{Random variable}
-  {For Bernoulli laws $P,Q$ take $\log(P/Q)$ under probabilities proportional to $\sqrt{PQ}$.}
-  {The interior estimate uses biases strictly between zero and one.}
-  {proof-thm:wide}
+  {The variable $Y=\log(P/Q)$, where each of the two outcomes has probability $\sqrt{PQ}/\cos(h/2)$.}
+  {}
+  {thm:wide}
 \ReaderSymbol{proof-thm:wide}{S}
-  {Accumulated log ratio}{Random variable}
-  {Sum $m$ independent copies of $Y$ under the tilted law.}
-  {The overlap equals the affinity times the expectation of $e^{-\lvert S\rvert/2}$.}
-  {proof-thm:wide}
+  {Sum of log ratios}{Random variable}
+  {The sum of $m$ independent copies of $Y$.}
+  {}
+  {thm:wide}
+
+\ReaderSymbol{sec:path}{\TV}{Total variation distance}{Distance between probability laws}
+  {For laws $P,q$ on the same finite set, half the sum of $|P(x)-q(x)|$ over all outcomes $x$.}
+  {}{sec:path}
+\ReaderUse{sec:precision}{sec:path}{\TV}
+\ReaderUse{sec:windows}{sec:path}{\TV}
+
+\ReaderSymbol{proof-lem:peak-integral}{c}{Half-segment length}{Positive real number}
+  {Half the distance between two consecutive distinct points of $\{0,u,1\}$.}
+  {}{proof-lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{w}{Dyadic distance scale}{Positive real number}
+  {The lower endpoint of a distance band $[w,2w]$ divided into eight equal pieces.}
+  {}{proof-lem:peak-integral}
+\ReaderSymbol{proof-lem:peak-integral}{h}{Displacement from the midpoint}{Real number}
+  {The offset $x-s$ from the midpoint $s$ of a piece, with $|h|\le w/16$.}
+  {}{proof-lem:peak-integral}
+\ReaderSymbol{sec:5.2}{\epsilon}{Angular gap tolerance}{Positive real number}
+  {A fixed relative tolerance for comparing an angular gap with $H_m/\sqrt m$.}
+  {}{sec:5.2}
+\ReaderSymbol{sec:4.1}{z}{Integer query response}{Integer}
+  {The integer returned by the query, between $0$ and $2^t$ inclusive, with $z2^{-t}$ within $2^{-t}$ of the requested value.}
+  {}{sec:4.1}
+
+\ReaderSymbol{sec:path}{P}{Law in the distance formula}{Probability distribution}
+  {An arbitrary probability law on the finite outcome space $\mathcal X$, compared with $q$ by total variation.}
+  {}{sec:path}
+\ReaderSymbol{sec:2.2}{P_{\sigma(v)}}{Selected row}{Vector of heights}
+  {When $E(v)>0$, the row at the last maximizer $\sigma(v)$ used to select the columns of $J(v)$.}
+  {}{sec:2.2}
+\ReaderSymbol{sec:4.1}{P_{x_{s_i}}}{Row at a selected grid point}{Vector of heights}
+  {The extended binomial row at the grid parameter $x_{s_i}$, whose entry in column $i$ approximates the center mass $q_i$.}
+  {}{sec:4.1}
+\ReaderSymbol{sec:4.1}{F_{x_k}}{Prefix at a grid point}{Cumulative height}
+  {The inclusive sum $F_{x_k}(j)=\sum_{i=0}^j P_{x_k}(i)$ at the grid parameter $x_k$.}
+  {}{sec:4.1}

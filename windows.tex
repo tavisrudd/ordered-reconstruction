@@ -1,4 +1,5 @@
 \section{How many settings compete?}\label{sec:windows}
+\ReaderFocus{cor:full-overlap}%
 
 Write $R_m$ for the binomial radius over $[a,b]$, allowing both
 endpoints to depend on the number $m$ of trials. Measure the width by
@@ -34,10 +35,10 @@ By Theorem~\ref{thm:path} this is equivalent to attaining
 The two endpoints give a positive path value, so every optimal
 path has at least one gap.
 
-\subsection{A bounded window}
+\subsection{A bounded window}\label{sec:5.1}
 
 Let $\Phi$ be the standard normal distribution function.
-\begin{theorem}\label{thm:critical}
+\begin{theorem}[Limiting radius for a bounded window]\label{thm:critical}\uses{sec:windows}
 If $U_m\to u<\infty$ and $m\min(a,1-b)\to\infty$, then
 \begin{equation}\label{eq:critical-radius}
  R_m\longrightarrow
@@ -45,7 +46,7 @@ If $U_m\to u<\infty$ and $m\min(a,1-b)\to\infty$, then
 \end{equation}
 where $k$ is an integer. For $u=0$ the conclusion holds without
 the second hypothesis.
-\end{theorem}
+\end{theorem}\uses{thm:path, eq:angular-affinity, eq:overlap-bounds, eq:overlap-path}
 
 \begin{proof}
 When $U_m\to0$, equations \eqref{eq:angular-affinity}
@@ -111,12 +112,12 @@ give the limiting value. Indeed, integrating $e^{-x^2/2}\ge1-x^2/2$
 gives a first term at least $5u/(12\sqrt{2\pi})$, whereas all
 later terms are at most $u/(3\sqrt{2\pi})$.
 
-\subsection{A growing window}
+\subsection{A growing window}\label{sec:5.2}
 
 When the radius approaches one, an additive $o(1)$ estimate can
 lose the whole overlap. We now estimate the overlap directly.
 
-\begin{theorem}\label{thm:wide}
+\begin{theorem}[Overlap and number of gaps for a growing window]\label{thm:wide}\uses{sec:windows}
 Suppose $U_m\to\infty$ and put $H_m=\sqrt{8\log U_m}$.
 For every sequence of optimal paths with $k_m$ gaps,
 \[
@@ -125,7 +126,7 @@ For every sequence of optimal paths with $k_m$ gaps,
 For every fixed $\epsilon>0$, all but $o(k_m)$ angular gaps have
 length within relative error $\epsilon$ of $H_m/\sqrt m$.
 The interval may meet either or both endpoints of $[0,1]$.
-\end{theorem}
+\end{theorem}\uses{thm:path, eq:angular-affinity, eq:overlap-bounds, eq:overlap-path}
 
 \begin{proof}
 Write $U=U_m$, $H=H_m$, $K=U/H$. By \eqref{eq:angular-affinity}
@@ -200,11 +201,12 @@ $\delta>0$. The mean excess above one must then tend to zero too.
 This proves the assertion about relative errors.
 \end{proof}
 
-\begin{corollary}\label{cor:full-overlap}
+\begin{corollary}[Optimal overlap on the full bias range]\label{cor:full-overlap}
 On $[0,1]$ the optimal worst overlap is asymptotic to
 $2\sqrt{\log m}/(\pi\sqrt m)$. If the reconstructed binary
 outcomes must be independent, the best worst overlap is $2^{-m}$.
-\end{corollary}
+\end{corollary}\uses{thm:wide, sec:1.1}
+\ReaderPlate{7}%
 
 \begin{proof}
 Take $U_m=\pi\sqrt m$ in Theorem~\ref{thm:wide}.

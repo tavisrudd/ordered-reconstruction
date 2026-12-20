@@ -1,4 +1,5 @@
 \section{Finding a shortest certificate}\label{sec:search}
+\ReaderFocus{thm:binomial}%
 
 Let $r$ be the fewest blocks in a partition attaining
 \eqref{eq:partition}. We can find one with $O(Nr\log(2N))$ queries
@@ -9,12 +10,12 @@ probabilities at specified parameters and $O(N)$ monotone scalar
 root queries. We count comparisons as single operations here.
 Section~\ref{sec:precision} gives a separate bit bound.
 
-\begin{lemma}\label{lem:monge}
+\begin{lemma}[Quadrangle inequality for block maxima]\label{lem:monge}\uses{sec:binomial}
 For $0\le i\le j<k\le l\le N$,
 \[
  W(i,k)+W(j,l)\ge W(i,l)+W(j,k).
 \]
-\end{lemma}
+\end{lemma}\uses{sec:2.1}
 \begin{proof}
 Let $u$ maximize the outer block and $v$ the inner one. For
 $u\le v$ evaluate the two blocks on the left at $u,v$ respectively.
@@ -27,7 +28,7 @@ onwards, and $v\ge j/m$ unless clipping forces $v=b$, impossible
 for $u>v$.
 \end{proof}
 
-\subsection{How many layers to compute}
+\subsection{How many layers to compute}\label{sec:3.1}
 
 Let $V_h(j)$ be the largest sum of block weights on $[0,j)$ using
 $h$ blocks. Write $V_h=V_h(N)$. Starting with $V_1(j)=W(0,j)$, use
@@ -64,7 +65,7 @@ The maximizing biases of these $r$ blocks give a maximizing path.
 An adjacent repetition would allow a merge at no loss of weight,
 increasing the positive ratio. Thus the path has $r-1$ gaps.
 
-\subsection{Two ordered envelopes}
+\subsection{Two ordered envelopes}\label{sec:3.2}
 
 First compute all prefix values $D_j=A_{j-1}$ from $D_0=0$ by
 \[
